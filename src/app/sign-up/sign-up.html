@@ -1,0 +1,143 @@
+
+<head>
+    <title>Complete Sign Up - Style Sphere</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <div class="signup-container">
+        <!-- Left Side -->
+        <div class="signup-left">
+            <div>
+                <div class="brand-header">
+                    <i class="fas fa-vest brand-logo"></i>
+                    <h1 class="brand-title">UrbanStyle</h1>
+                </div>
+
+                <div class="welcome-text">
+                    <h1>Join Our Community!</h1>
+                    <p>Create your account to unlock exclusive member benefits, personalized recommendations, and faster checkout.</p>
+                </div>
+
+                <div class="benefits">
+                    <div class="benefit">
+                        <i class="fas fa-shipping-fast"></i>
+                        <div>
+                            <h4>Free Shipping</h4>
+                            <p>On orders over $100</p>
+                        </div>
+                    </div>
+                    <div class="benefit">
+                        <i class="fas fa-gift"></i>
+                        <div>
+                            <h4>Welcome Bonus</h4>
+                            <p>20% off first order</p>
+                        </div>
+                    </div>
+                    <div class="benefit">
+                        <i class="fas fa-heart"></i>
+                        <div>
+                            <h4>Wishlist</h4>
+                            <p>Save favorite items</p>
+                        </div>
+                    </div>
+                    <div class="benefit">
+                        <i class="fas fa-history"></i>
+                        <div>
+                            <h4>Order Tracking</h4>
+                            <p>Real-time updates</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - FULL FORM -->
+        <div class="signup-right">
+            <div class="form-header">
+                <h2>Complete Registration</h2>
+                <p>Fill in all your details to create your account</p>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <form [formGroup]="signupForm" (ngSubmit)="submit()" id="signupForm">
+
+              <!-- Username -->
+              <div class="form-group">
+                <label class="form-label" for="username">Username <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <input type="text" id="username" class="form-input"
+                        placeholder="Choose a username" formControlName="username">
+                  <i class="fas fa-at input-icon"></i>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="form-group">
+                <label class="form-label" for="email">Email Address <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <input type="email" id="email" class="form-input"
+                        placeholder="Enter your email" formControlName="email">
+                  <i class="fas fa-envelope input-icon"></i>
+                </div>
+              </div>
+
+              <!-- Password -->
+              <div class="form-group">
+                <label class="form-label" for="password">Password <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <input type="password" id="password" class="form-input"
+                        placeholder="Create a strong password" formControlName="password">
+                  <i class="fas fa-lock input-icon"></i>
+                </div>
+              </div>
+
+              <!-- Confirm Password -->
+              <div class="form-group">
+                <label class="form-label" for="confirmPassword">Confirm Password <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <input type="password" id="confirmPassword" class="form-input"
+                        placeholder="Re-enter your password" formControlName="rePassword">
+                  <i class="fas fa-lock input-icon"></i>
+                </div>
+              </div>
+
+              <!-- Phone -->
+              <div class="form-group">
+                <label class="form-label" for="phone">Phone Number <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <input type="tel" id="phone" class="form-input"
+                        placeholder="+1 234 567 8900" formControlName="phoneNumber">
+                  <i class="fas fa-phone input-icon"></i>
+                </div>
+              </div>
+
+              <!-- Address -->
+              <div class="form-group">
+                <label class="form-label" for="address">Street Address <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <input type="text" id="address" class="form-input"
+                        placeholder="123 Main Street" formControlName="address">
+                  <i class="fas fa-home input-icon"></i>
+                </div>
+              </div>
+
+              <button type="submit" class="submit-btn">
+                <i class="fas fa-user-plus"></i>
+                Create My Account
+              </button>
+            </form>
+            <p>Already have an account?
+              <a routerLink="/login">Sign In</a>
+            </p>
+
+
+        </div>
+
+    </div>
+</body>

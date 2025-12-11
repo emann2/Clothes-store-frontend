@@ -1,0 +1,250 @@
+<!-- src/app/features/testimonials/testimonials-page/testimonials-page.component.html -->
+
+<div class="testimonials-page">
+  <!-- Section Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Client Reviews</h1>
+      <p class="subtitle">What our community says about UrbanStyle</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <!-- Testimonials Display Section -->
+    <section class="testimonials-display">
+      <!-- Loading State -->
+      @if (loading) {
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Loading reviews...</p>
+        </div>
+      }
+
+      <!-- Error State -->
+      @else if (error) {
+        <div class="error-state">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <p>{{ error }}</p>
+          <button class="retry-btn" (click)="loadTestimonials()">Retry</button>
+        </div>
+      }
+
+      <!-- Empty State -->
+      @else if (testimonials.length === 0) {
+        <div class="empty-state">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <p>No reviews yet. Be the first to share your experience!</p>
+        </div>
+      }
+
+      <!-- Testimonials List -->
+      @else {
+        <div class="testimonials-list">
+          @for (testimonial of testimonials; track testimonial._id) {
+            <div class="testimonial-card">
+              <!-- Rating Stars -->
+              <div class="rating">
+                @for (star of getStars(testimonial.rating); track $index) {
+                  <span class="star" [class.filled]="star.filled">★</span>
+                }
+              </div>
+
+              <!-- Review Text -->
+              <p class="review-text">"{{ testimonial.review }}"</p>
+
+              <!-- User Info -->
+              <div class="user-info">
+                <div class="avatar-container">
+                  @if (testimonial.avatar) {
+                    <img [src]="testimonial.avatar" [alt]="testimonial.fullName" class="avatar" />
+                  } @else {
+                    <div class="avatar-placeholder">
+                      {{ getInitials(testimonial.fullName) }}
+                    </div>
+                  }
+                </div>
+
+                <div class="user-details">
+                  <h4 class="user-name">{{ testimonial.fullName }}</h4>
+                  <p class="user-meta">
+                    <span class="user-position">{{ testimonial.position || 'Customer' }}</span>
+                    @if (testimonial.customerSince) {
+                      <span class="separator">•</span>
+                      <span class="customer-since">Customer since {{ testimonial.customerSince }}</span>
+                    }
+                  </p>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </section>
+
+    <!-- Testimonial Form Section -->
+    <section class="testimonial-form-section">
+      <div class="form-container">
+        <div class="form-header">
+          <h2>Share Your Experience</h2>
+          <p>We value your feedback. Share your thoughts about our products and service.</p>
+        </div>
+
+        <!-- Success Message -->
+        @if (submitSuccess) {
+          <div class="alert alert-success">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <div>
+              <strong>Thank you for your review!</strong>
+              <p>Your testimonial has been submitted and will be visible after admin approval.</p>
+            </div>
+          </div>
+        }
+
+        <!-- Error Message -->
+        @if (submitError) {
+          <div class="alert alert-error">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="15" y1="9" x2="9" y2="15"></line>
+              <line x1="9" y1="9" x2="15" y2="15"></line>
+            </svg>
+            <div>
+              <strong>Error!</strong>
+              <p>{{ submitError }}</p>
+            </div>
+          </div>
+        }
+
+        <!-- Form -->
+        <form [formGroup]="testimonialForm" (ngSubmit)="onSubmit()" class="testimonial-form">
+          <!-- Full Name -->
+          <div class="form-group">
+            <label for="fullName" class="form-label">
+              Full Name <span class="required">*</span>
+            </label>
+            <input
+              type="text"
+              id="fullName"
+              formControlName="fullName"
+              class="form-input"
+              placeholder="Enter your full name"
+              [class.error]="hasError('fullName', 'required') || hasError('fullName', 'minlength')"
+            />
+            @if (hasError('fullName', 'required') || hasError('fullName', 'minlength')) {
+              <span class="error-message">{{ getErrorMessage('fullName') }}</span>
+            }
+          </div>
+
+          <!-- Email Address -->
+          <div class="form-group">
+            <label for="email" class="form-label">
+              Email Address <span class="required">*</span>
+            </label>
+            <input
+              type="email"
+              id="email"
+              formControlName="email"
+              class="form-input"
+              placeholder="Enter your email address"
+              [class.error]="hasError('email', 'required') || hasError('email', 'email')"
+            />
+            @if (hasError('email', 'required') || hasError('email', 'email')) {
+              <span class="error-message">{{ getErrorMessage('email') }}</span>
+            }
+          </div>
+
+          <!-- Position (Optional) -->
+          <div class="form-group">
+            <label for="position" class="form-label">Position</label>
+            <input
+              type="text"
+              id="position"
+              formControlName="position"
+              class="form-input"
+              placeholder="e.g., Marketing Director, Customer"
+            />
+          </div>
+
+          <!-- Customer Since (Optional) -->
+          <div class="form-group">
+            <label for="customerSince" class="form-label">Customer Since</label>
+            <input
+              type="text"
+              id="customerSince"
+              formControlName="customerSince"
+              class="form-input"
+              placeholder="e.g., 2021, 2022"
+            />
+          </div>
+
+          <!-- Rating -->
+          <div class="form-group">
+            <label for="rating" class="form-label">
+              Rating <span class="required">*</span>
+            </label>
+            <select
+              id="rating"
+              formControlName="rating"
+              class="form-select"
+              [class.error]="hasError('rating', 'required')"
+            >
+              <option value="">Select your rating</option>
+              <option value="5">⭐⭐⭐⭐⭐ (5 stars)</option>
+              <option value="4">⭐⭐⭐⭐ (4 stars)</option>
+              <option value="3">⭐⭐⭐ (3 stars)</option>
+              <option value="2">⭐⭐ (2 stars)</option>
+              <option value="1">⭐ (1 star)</option>
+            </select>
+            @if (hasError('rating', 'required')) {
+              <span class="error-message">{{ getErrorMessage('rating') }}</span>
+            }
+          </div>
+
+          <!-- Your Review -->
+          <div class="form-group">
+            <label for="review" class="form-label">
+              Your Review <span class="required">*</span>
+            </label>
+            <textarea
+              id="review"
+              formControlName="review"
+              class="form-textarea"
+              rows="5"
+              placeholder="Tell us about your experience with UrbanStyle..."
+              [class.error]="hasError('review', 'required') || hasError('review', 'minlength')"
+            ></textarea>
+            <div class="char-count">
+              {{ testimonialForm.get('review')?.value?.length || 0 }} / 1000 characters
+            </div>
+            @if (hasError('review', 'required') || hasError('review', 'minlength')) {
+              <span class="error-message">{{ getErrorMessage('review') }}</span>
+            }
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            class="submit-btn"
+            [disabled]="submitting || testimonialForm.invalid"
+          >
+            @if (submitting) {
+              <span class="btn-spinner"></span>
+              <span>Submitting...</span>
+            } @else {
+              <span>Submit Review</span>
+            }
+          </button>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>

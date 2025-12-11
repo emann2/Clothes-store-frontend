@@ -1,0 +1,95 @@
+    .about {
+        background-color: var(--white);
+        border-radius: 30px;
+        margin: -40px 20px 0;
+        box-shadow: var(--shadow);
+        position: relative;
+        z-index: 2;
+    }
+
+    .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 70px;
+        align-items: center;
+    }
+
+    .about-img {
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: var(--shadow-hover);
+        transform: rotate(-2deg);
+        transition: var(--transition);
+    }
+
+    .about-img:hover {
+        transform: rotate(0deg) scale(1.02);
+    }
+
+    .about-img img {
+        width: 100%;
+        height: auto;
+        display: block;
+        transition: var(--transition);
+    }
+
+    .about-img:hover img {
+        transform: scale(1.05);
+    }
+
+    .about-text h3 {
+        font-size: 2.5rem;
+        margin-bottom: 25px;
+        color: var(--primary-dark);
+    }
+
+    .about-features {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-top: 40px;
+    }
+
+    .feature {
+        display: flex;
+        align-items: flex-start;
+        padding: 25px;
+        background: linear-gradient(135deg, rgba(85, 221, 224, 0.05) 0%, rgba(134, 187, 216, 0.05) 100%);
+        border-radius: 15px;
+        border: 1px solid rgba(85, 221, 224, 0.2);
+        transition: var(--transition);
+    }
+
+    .feature:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-hover);
+        border-color: var(--primary-light);
+        background: linear-gradient(135deg, rgba(85, 221, 224, 0.1) 0%, rgba(134, 187, 216, 0.1) 100%);
+    }
+
+    .feature i {
+        background: linear-gradient(135deg, var(--secondary-light) 0%, var(--accent-3) 100%);
+        color: var(--white);
+        padding: 15px;
+        border-radius: 12px;
+        font-size: 1.8rem;
+        margin-right: 20px;
+        flex-shrink: 0;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .feature h4 {
+        font-size: 1.4rem;
+        margin-bottom: 10px;
+        color: var(--primary-dark);
+    }
+
+    .feature p {
+        font-size: 1rem;
+        margin-bottom: 0;
+        color: var(--text-light);
+    }

@@ -1,0 +1,264 @@
+<!-- src/app/features/orders/my-orders/my-orders.component.html -->
+
+<div class="my-orders-container">
+  <!-- Header -->
+  <div class="orders-header">
+    <div class="header-content">
+      <button class="btn-back" (click)="goBack()">
+        <i class="fas fa-arrow-right"></i>
+      </button>
+      <div>
+        <h1>طلباتي</h1>
+        <p>تتبع حالة طلباتك وإدارتها</p>
+      </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-cards">
+      <div class="stat-card">
+        <i class="fas fa-shopping-bag"></i>
+        <div>
+          <h3>{{ totalOrders() }}</h3>
+          <p>إجمالي الطلبات</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <i class="fas fa-clock"></i>
+        <div>
+          <h3>{{ pendingCount() }}</h3>
+          <p>قيد المعالجة</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <i class="fas fa-check-circle"></i>
+        <div>
+          <h3>{{ deliveredCount() }}</h3>
+          <p>تم التوصيل</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error Message -->
+  @if (error()) {
+    <div class="alert alert-error">
+      <i class="fas fa-exclamation-circle"></i>
+      {{ error() }}
+    </div>
+  }
+
+  <!-- Filter Tabs -->
+  <div class="filter-tabs">
+    <button
+      class="tab-btn"
+      [class.active]="selectedStatus() === 'all'"
+      (click)="filterByStatus('all')"
+    >
+      الكل ({{ totalOrders() }})
+    </button>
+    <button
+      class="tab-btn"
+      [class.active]="selectedStatus() === 'pending'"
+      (click)="filterByStatus('pending')"
+    >
+      قيد الانتظار
+    </button>
+    <button
+      class="tab-btn"
+      [class.active]="selectedStatus() === 'preparing'"
+      (click)="filterByStatus('preparing')"
+    >
+      قيد التحضير
+    </button>
+    <button
+      class="tab-btn"
+      [class.active]="selectedStatus() === 'shipping'"
+      (click)="filterByStatus('shipping')"
+    >
+      قيد الشحن
+    </button>
+    <button
+      class="tab-btn"
+      [class.active]="selectedStatus() === 'delivered'"
+      (click)="filterByStatus('delivered')"
+    >
+      تم التوصيل
+    </button>
+    <button
+      class="tab-btn"
+      [class.active]="selectedStatus() === 'cancelled'"
+      (click)="filterByStatus('cancelled')"
+    >
+      ملغي
+    </button>
+  </div>
+
+  <!-- Loading State -->
+  @if (loading()) {
+    <div class="loading-state">
+      <i class="fas fa-spinner fa-spin"></i>
+      <p>جاري تحميل الطلبات...</p>
+    </div>
+  }
+
+  <!-- Orders List -->
+  @if (!loading() && filteredOrders().length === 0) {
+    <div class="empty-state">
+      <i class="fas fa-shopping-bag"></i>
+      <h2>لا توجد طلبات</h2>
+      <p>لم تقم بإنشاء أي طلبات حتى الآن</p>
+      <button class="btn btn-primary" (click)="goBack()">
+        <i class="fas fa-shopping-cart"></i>
+        تصفح المنتجات
+      </button>
+    </div>
+  } @else {
+    <div class="orders-list">
+      @for (order of filteredOrders(); track order._id) {
+        <div class="order-card">
+          <!-- Order Header -->
+          <div class="order-header">
+            <div class="order-info">
+              <h3>طلب #{{ order._id.slice(-6) }}</h3>
+              <p class="order-date">
+                <i class="fas fa-calendar"></i>
+                {{ formatDate(order.createdAt) }}
+              </p>
+            </div>
+            <span class="status-badge" [ngClass]="getStatusClass(order.status)">
+              {{ getStatusText(order.status) }}
+            </span>
+          </div>
+
+          <!-- Order Items -->
+          <div class="order-items">
+            @for (item of order.items; track item.product) {
+              <div class="order-item">
+                <img
+                  [src]="getProductImage(item)"
+                  [alt]="getProductName(item)"
+                  class="item-image"
+                >
+                <div class="item-info">
+                  <h4>{{ getProductName(item) }}</h4>
+                  <p class="item-quantity">الكمية: {{ item.quantity }}</p>
+                  <p class="item-price">{{ item.price }} جنيه</p>
+                </div>
+                <div class="item-total">
+                  {{ item.total }} جنيه
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- Order Details -->
+          <div class="order-details">
+            <div class="detail-row">
+              <i class="fas fa-user"></i>
+              <span>{{ order.customerName }}</span>
+            </div>
+            <div class="detail-row">
+              <i class="fas fa-phone"></i>
+              <span>{{ order.phoneNumber }}</span>
+            </div>
+            <div class="detail-row">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>{{ order.shippingAddress }}</span>
+            </div>
+          </div>
+
+          <!-- Order Footer -->
+          <div class="order-footer">
+            <div class="order-total">
+              <span>الإجمالي:</span>
+              <strong>{{ order.orderTotal }} جنيه</strong>
+            </div>
+
+            @if (canCancel(order)) {
+              <button
+                class="btn btn-cancel"
+                (click)="openCancelModal(order)"
+                [disabled]="cancelingOrderId() === order._id"
+              >
+                @if (cancelingOrderId() === order._id) {
+                  <i class="fas fa-spinner fa-spin"></i>
+                  جاري الإلغاء...
+                } @else {
+                  <i class="fas fa-times"></i>
+                  إلغاء الطلب
+                }
+              </button>
+            }
+
+            @if (order.status === 'cancelled') {
+              <div class="cancelled-info">
+                <i class="fas fa-info-circle"></i>
+                ملغي بواسطة: {{ order.cancelledBy === 'user' ? 'أنت' : 'الإدارة' }}
+                @if (order.cancelReason) {
+                  <p class="cancel-reason">السبب: {{ order.cancelReason }}</p>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Cancel Modal -->
+  @if (showCancelModal()) {
+    <div class="modal-overlay" (click)="closeCancelModal()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h2>إلغاء الطلب</h2>
+          <button class="btn-close" (click)="closeCancelModal()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <p>هل أنت متأكد من إلغاء هذا الطلب؟</p>
+
+          <div class="form-group">
+            <label>سبب الإلغاء (اختياري)</label>
+            <textarea
+              [value]="cancelReason()"
+              (input)="cancelReason.set($any($event.target).value)"
+              placeholder="اكتب سبب الإلغاء..."
+              rows="3"
+            ></textarea>
+          </div>
+
+          @if (selectedOrder()) {
+            <div class="order-summary">
+              <p>طلب #{{ selectedOrder()!._id.slice(-6) }}</p>
+              <p class="total">الإجمالي: {{ selectedOrder()!.orderTotal }} جنيه</p>
+            </div>
+          }
+        </div>
+
+        <div class="modal-footer">
+          <button
+            class="btn btn-secondary"
+            (click)="closeCancelModal()"
+            [disabled]="!!cancelingOrderId()"
+          >
+            تراجع
+          </button>
+          <button
+            class="btn btn-danger"
+            (click)="confirmCancel()"
+            [disabled]="!!cancelingOrderId()"
+          >
+            @if (cancelingOrderId()) {
+              <i class="fas fa-spinner fa-spin"></i>
+              جاري الإلغاء...
+            } @else {
+              تأكيد الإلغاء
+            }
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

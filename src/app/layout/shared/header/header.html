@@ -1,0 +1,81 @@
+<header (scroll)="onScroll()">
+  <div class="container">
+    <nav>
+      <div class="logo" routerLink="/">
+        <i class="fas fa-vest"></i>
+        StyleSphere
+      </div>
+
+      <!-- Navigation Links -->
+      <ul class="nav-links">
+        <li><a routerLink="home" routerLinkActive="active">Home</a></li>
+        <li><a routerLink="about" fragment="about" routerLinkActive="active">About</a></li>
+        <li><a routerLink="products" fragment="products" routerLinkActive="active">Collections</a></li>
+        <li><a routerLink="bestselling" fragment="bestselling" routerLinkActive="active">Bestsellers</a></li>
+        <li><a routerLink="testimonials" fragment="testimonials" routerLinkActive="active">Reviews</a></li>
+      </ul>
+
+      <!-- Icons & Actions -->
+      <div class="nav-icons">
+
+        <!-- Cart Icon (always visible) -->
+        <a routerLink="cart" routerLinkActive="active" class="icon-btn cart-icon">
+          <i class="fas fa-shopping-bag"></i>
+          @if (isLoggedIn() && cartCount() > 0) {
+            <span class="cart-count">{{ cartCount() }}</span>
+          }
+        </a>
+
+        <!-- Login Button (visible only when NOT logged in) -->
+        @if (!isLoggedIn()) {
+          <button class="btn-login" (click)="goToLogin()">
+            <i class="fas fa-sign-in-alt"></i>
+            Login
+          </button>
+        }
+
+        <!-- User Icon with Dropdown (visible only when logged in) -->
+        @if (isLoggedIn()) {
+          <div
+            class="user-dropdown-container"
+            (mouseenter)="showUserDropdown.set(true)"
+            (mouseleave)="showUserDropdown.set(false)"
+          >
+            <a class="icon-btn user-icon">
+              <i class="fas fa-user"></i>
+            </a>
+
+            <!-- Dropdown Menu -->
+            @if (showUserDropdown()) {
+              <div class="user-dropdown">
+                <div class="dropdown-header">
+                  <i class="fas fa-user-circle"></i>
+                  <span class="username">{{ username() }}</span>
+                </div>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" (click)="goToMyAccount()">
+                  <i class="fas fa-user-circle"></i>
+                  My Account
+                </a>
+                <a class="dropdown-item" routerLink="/my-orders">
+                  <i class="fas fa-box"></i>
+                  My Orders
+                </a>
+
+                <a class="dropdown-item" (click)="logout()">
+                  <i class="fas fa-sign-out-alt"></i>
+                  Logout
+                </a>
+              </div>
+            }
+          </div>
+        }
+
+        <!-- Hamburger Menu -->
+        <div class="hamburger">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>

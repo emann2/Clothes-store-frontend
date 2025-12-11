@@ -1,0 +1,307 @@
+<!-- src/app/features/admin/testimonials-admin/testimonials-admin.component.html -->
+
+<div class="admin-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <h1>Testimonials Management</h1>
+      <p class="subtitle">Manage all customer reviews and testimonials</p>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon total">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+        </svg>
+      </div>
+      <div class="stat-info">
+        <p class="stat-label">Total Testimonials</p>
+        <h3 class="stat-value">{{ stats.total }}</h3>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon approved">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+        </svg>
+      </div>
+      <div class="stat-info">
+        <p class="stat-label">Approved</p>
+        <h3 class="stat-value">{{ stats.approved }}</h3>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon pending">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+        </svg>
+      </div>
+      <div class="stat-info">
+        <p class="stat-label">Pending Approval</p>
+        <h3 class="stat-value">{{ stats.pending }}</h3>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon rating">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+        </svg>
+      </div>
+      <div class="stat-info">
+        <p class="stat-label">Average Rating</p>
+        <h3 class="stat-value">{{ stats.averageRating | number:'1.1-1' }}/5</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters & Search -->
+  <div class="controls-section">
+    <div class="filter-tabs">
+      <button
+        class="filter-tab"
+        [class.active]="filterStatus === 'all'"
+        (click)="filterStatus = 'all'; onFilterChange()">
+        All Testimonials ({{ stats.total }})
+      </button>
+      <button
+        class="filter-tab"
+        [class.active]="filterStatus === 'pending'"
+        (click)="filterStatus = 'pending'; onFilterChange()">
+        Pending ({{ stats.pending }})
+      </button>
+      <button
+        class="filter-tab"
+        [class.active]="filterStatus === 'approved'"
+        (click)="filterStatus = 'approved'; onFilterChange()">
+        Approved ({{ stats.approved }})
+      </button>
+    </div>
+
+    <div class="search-box">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.35-4.35"></path>
+      </svg>
+      <input
+        type="text"
+        placeholder="Search by name, email, or review..."
+        [(ngModel)]="searchQuery"
+        (input)="onSearch()"
+      />
+    </div>
+  </div>
+
+  <!-- Table Section -->
+  <div class="table-container">
+    @if (loading) {
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading testimonials...</p>
+      </div>
+    }
+
+    @else if (error) {
+      <div class="error-state">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <p>{{ error }}</p>
+        <button class="retry-btn" (click)="loadAllTestimonials()">Retry</button>
+      </div>
+    }
+
+    @else if (paginatedTestimonials.length === 0) {
+      <div class="empty-state">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <p>No testimonials found</p>
+      </div>
+    }
+
+    @else {
+      <table class="testimonials-table">
+        <thead>
+          <tr>
+            <th width="50">
+              <input
+                type="checkbox"
+                (change)="toggleSelectAll($event)"
+                class="checkbox"
+              />
+            </th>
+            <th>Customer</th>
+            <th>Review</th>
+            <th width="100">Rating</th>
+            <th width="120">Status</th>
+            <th width="120">Date</th>
+            <th width="150">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (testimonial of paginatedTestimonials; track testimonial._id) {
+            <tr>
+              <td>
+                <input
+                  type="checkbox"
+                  [checked]="isSelected(testimonial._id)"
+                  (change)="toggleSelect(testimonial._id)"
+                  class="checkbox"
+                />
+              </td>
+
+              <!-- Customer Info -->
+              <td>
+                <div class="customer-cell">
+                  <div class="avatar-wrapper">
+                    @if (testimonial.avatar) {
+                      <img [src]="testimonial.avatar" [alt]="testimonial.fullName" class="avatar" />
+                    } @else {
+                      <div class="avatar-placeholder">
+                        {{ getInitials(testimonial.fullName) }}
+                      </div>
+                    }
+                  </div>
+                  <div class="customer-info">
+                    <p class="customer-name">{{ testimonial.fullName }}</p>
+                    <p class="customer-email">{{ testimonial.email }}</p>
+                    @if (testimonial.position) {
+                      <p class="customer-position">{{ testimonial.position }}</p>
+                    }
+                  </div>
+                </div>
+              </td>
+
+              <!-- Review -->
+              <td>
+                <div class="review-cell">
+                  <p class="review-text">{{ testimonial.review.substring(0, 100) }}{{ testimonial.review.length > 100 ? '...' : '' }}</p>
+                </div>
+              </td>
+
+              <!-- Rating -->
+              <td>
+                <div class="rating-cell">
+                  <div class="stars">
+                    @for (star of getStars(testimonial.rating); track $index) {
+                      <span class="star" [class.filled]="star.filled">★</span>
+                    }
+                  </div>
+                  <span class="rating-number">{{ testimonial.rating }}/5</span>
+                </div>
+              </td>
+
+              <!-- Status -->
+              <td>
+                @if (testimonial.isApproved) {
+                  <span class="badge approved">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                    </svg>
+                    Approved
+                  </span>
+                } @else {
+                  <span class="badge pending">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    Pending
+                  </span>
+                }
+                @if (testimonial.isFeatured) {
+                  <span class="badge featured">★ Featured</span>
+                }
+              </td>
+
+              <!-- Date -->
+              <td>
+                <span class="date-text">{{ formatDate(testimonial.createdAt) }}</span>
+              </td>
+
+              <!-- Actions -->
+              <td>
+                <div class="actions-cell">
+                  @if (!testimonial.isApproved) {
+                    <button
+                      class="action-btn approve"
+                      (click)="approveTestimonial(testimonial._id, $event)"
+                      title="Approve">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                      </svg>
+                    </button>
+                  }
+
+                  <button
+                    class="action-btn feature"
+                    [class.active]="testimonial.isFeatured"
+                    (click)="toggleFeatured(testimonial._id, $event)"
+                    title="Toggle Featured">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                    </svg>
+                  </button>
+
+                  <button
+                    class="action-btn view"
+                    title="View">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                    </svg>
+                  </button>
+
+                  <button
+                    class="action-btn delete"
+                    (click)="deleteTestimonial(testimonial._id, $event)"
+                    title="Delete">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                    </svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <!-- Pagination -->
+      @if (totalPages > 1) {
+        <div class="pagination">
+          <button
+            class="page-btn"
+            [disabled]="currentPage === 1"
+            (click)="goToPage(currentPage - 1)">
+            ← Previous
+          </button>
+
+          <div class="page-numbers">
+            @for (page of [].constructor(totalPages); track $index) {
+              <button
+                class="page-num"
+                [class.active]="currentPage === $index + 1"
+                (click)="goToPage($index + 1)">
+                {{ $index + 1 }}
+              </button>
+            }
+          </div>
+
+          <button
+            class="page-btn"
+            [disabled]="currentPage === totalPages"
+            (click)="goToPage(currentPage + 1)">
+            Next →
+          </button>
+        </div>
+      }
+    }
+  </div>
+</div>

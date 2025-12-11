@@ -1,0 +1,160 @@
+<!-- src/app/features/orders/confirm-order/confirm-order.component.html -->
+
+<div class="confirm-order-container">
+  <div class="confirm-header">
+    <h1>تأكيد الطلب</h1>
+    <p>تحقق من معلوماتك ومنتجاتك قبل إتمام الطلب</p>
+  </div>
+
+  <!-- Error/Success Messages -->
+  @if (error()) {
+    <div class="alert alert-error">
+      <i class="fas fa-exclamation-circle"></i>
+      {{ error() }}
+    </div>
+  }
+
+  @if (success()) {
+    <div class="alert alert-success">
+      <i class="fas fa-check-circle"></i>
+      {{ success() }}
+    </div>
+  }
+
+  <div class="confirm-content">
+    <!-- Left Side: Order Items -->
+    <div class="order-items-section">
+      <h2>المنتجات في طلبك</h2>
+
+      @if (cartItems().length === 0) {
+        <div class="empty-cart">
+          <i class="fas fa-shopping-cart"></i>
+          <p>لا توجد منتجات في السلة</p>
+        </div>
+      } @else {
+        <div class="items-list">
+          @for (item of cartItems(); track item.product) {
+            <div class="cart-item" [class.out-of-stock]="isOutOfStock(item)">
+              <img
+                [src]="getProductImage(item)"
+                [alt]="getProductName(item)"
+                class="item-image"
+              >
+
+              <div class="item-details">
+                <h3>{{ getProductName(item) }}</h3>
+                <p class="item-price">{{ item.price }} جنيه</p>
+                <p class="item-quantity">الكمية: {{ item.quantity }}</p>
+
+                @if (isOutOfStock(item)) {
+                  <span class="stock-badge out-of-stock">Out of Stock</span>
+                } @else if (hasLowStock(item)) {
+                  <span class="stock-badge low-stock">
+                    متوفر فقط {{ getProductStock(item) }}
+                  </span>
+                } @else {
+                  <span class="stock-badge in-stock">متوفر</span>
+                }
+              </div>
+
+              <div class="item-total">
+                <p>{{ item.total }} جنيه</p>
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>الإجمالي:</span>
+            <span class="total-price">{{ cartTotal() }} جنيه</span>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Right Side: Customer Info Form -->
+    <div class="customer-info-section">
+      <h2>معلومات التوصيل</h2>
+
+      <form [formGroup]="confirmForm" (ngSubmit)="onPlaceOrder()">
+        <div class="form-group">
+          <label for="customerName">
+            <i class="fas fa-user"></i>
+            الاسم الكامل
+          </label>
+          <input
+            type="text"
+            id="customerName"
+            formControlName="customerName"
+            placeholder="أدخل اسمك الكامل"
+            [class.invalid]="confirmForm.get('customerName')?.invalid && confirmForm.get('customerName')?.touched"
+          >
+          @if (confirmForm.get('customerName')?.invalid && confirmForm.get('customerName')?.touched) {
+            <span class="error-text">الاسم مطلوب (3 أحرف على الأقل)</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="phoneNumber">
+            <i class="fas fa-phone"></i>
+            رقم الهاتف
+          </label>
+          <input
+            type="tel"
+            id="phoneNumber"
+            formControlName="phoneNumber"
+            placeholder="01XXXXXXXXX"
+            [class.invalid]="confirmForm.get('phoneNumber')?.invalid && confirmForm.get('phoneNumber')?.touched"
+          >
+          @if (confirmForm.get('phoneNumber')?.invalid && confirmForm.get('phoneNumber')?.touched) {
+            <span class="error-text">رقم الهاتف غير صحيح (يجب أن يبدأ بـ 01)</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="shippingAddress">
+            <i class="fas fa-map-marker-alt"></i>
+            العنوان
+          </label>
+          <textarea
+            id="shippingAddress"
+            formControlName="shippingAddress"
+            placeholder="أدخل عنوان التوصيل بالتفصيل"
+            rows="4"
+            [class.invalid]="confirmForm.get('shippingAddress')?.invalid && confirmForm.get('shippingAddress')?.touched"
+          ></textarea>
+          @if (confirmForm.get('shippingAddress')?.invalid && confirmForm.get('shippingAddress')?.touched) {
+            <span class="error-text">العنوان مطلوب (10 أحرف على الأقل)</span>
+          }
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="onCancel()"
+            [disabled]="loading()"
+          >
+            <i class="fas fa-arrow-right"></i>
+            العودة للسلة
+          </button>
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="loading() || confirmForm.invalid || cartItems().length === 0"
+          >
+            @if (loading()) {
+              <i class="fas fa-spinner fa-spin"></i>
+              جاري معالجة الطلب...
+            } @else {
+              <i class="fas fa-check"></i>
+              تأكيد الطلب
+            }
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

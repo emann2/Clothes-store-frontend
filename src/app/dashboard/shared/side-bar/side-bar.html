@@ -1,0 +1,73 @@
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-vest"></i>
+                </div>
+                <div class="logo-text">
+                    <h2>StyleSphere</h2>
+                    <span>Admin Panel</span>
+                </div>
+            </div>
+
+            <div class="user-profile">
+
+                <div class="user-info">
+                    <h4 style="color: white;">welcome, {{username}}</h4>
+                    <span style="color: white;">{{role}}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-section">
+            <h4 class="nav-title">Main Menu</h4>
+            <ul class="nav-links">
+                <li><a routerLink="home" routerLinkActive="Active">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a></li>
+                <li><a routerLink="Products" routerLinkActive="Active">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>Products</span>
+                    <!-- <span class="badge">24</span> -->
+                </a></li>
+                <li>
+                  <a routerLink="Users" routerLinkActive="Active">
+                    <i class="fas fa-users"></i>
+                    <span>Users</span>
+                    <!-- <span class="badge">127</span> -->
+                </a></li>
+                <li><a routerLink="Orders" routerLinkActive="Active">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Orders</span>
+                    <!-- <span class="badge">42</span> -->
+                </a></li>
+                <li><a routerLink="Testimonials" routerLinkActive="Active">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Testimonials</span>
+                </a></li>
+                <li><a href="#">
+                    <i class="fas fa-tags"></i>
+                    <span>Categories</span>
+                </a></li>
+            </ul>
+        </div>
+        <div class="nav-section">
+            <h4 class="nav-title">Settings</h4>
+            <ul class="nav-links">
+                <li><a href="#">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a></li>
+                <li><a href="#">
+                    <i class="fas fa-user-cog"></i>
+                    <span>Profile</span>
+                </a></li>
+                <li><a (click)="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a></li>
+            </ul>
+        </div>
+    </aside>

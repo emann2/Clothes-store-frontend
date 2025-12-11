@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - UrbanStyle Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="page-title">
+                <h1>Dashboard Overview</h1>
+                <p>Welcome back, Ahmed! Here's what's happening with your store today.</p>
+            </div>
+            <div class="top-actions">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search dashboard...">
+                </div>
+                <div class="notifications">
+                    <button class="notification-btn pulse">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">5</span>
+                    </button>
+                </div>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card revenue">
+                <div class="stat-header">
+                    <div class="stat-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="trend">
+                        <i class="fas fa-arrow-up"></i>
+                        12.5%
+                    </div>
+                </div>
+                <h3 class="stat-value">$24,580</h3>
+                <p class="stat-label">Total Revenue</p>
+            </div>
+
+            <div class="stat-card orders">
+                <div class="stat-header">
+                    <div class="stat-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="trend">
+                        <i class="fas fa-arrow-up"></i>
+                        8.2%
+                    </div>
+                </div>
+                <h3 class="stat-value">1,247</h3>
+                <p class="stat-label">Total Orders</p>
+            </div>
+
+            <div class="stat-card customers">
+                <div class="stat-header">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="trend down">
+                        <i class="fas fa-arrow-down"></i>
+                        2.1%
+                    </div>
+                </div>
+                <h3 class="stat-value">8,562</h3>
+                <p class="stat-label">Total Customers</p>
+            </div>
+
+            <div class="stat-card products">
+                <div class="stat-header">
+                    <div class="stat-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="trend">
+                        <i class="fas fa-arrow-up"></i>
+                        5.7%
+                    </div>
+                </div>
+                <h3 class="stat-value">324</h3>
+                <p class="stat-label">Active Products</p>
+            </div>
+        </div>
+
+        <!-- Recent Orders & Top Products -->
+        <div class="data-grid">
+            <div class="data-card">
+                <div class="data-header">
+                    <h3>Recent Orders</h3>
+                    <a href="#" class="view-all">View All</a>
+                </div>
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="order-id">#ORD-7842</td>
+                            <td>
+                                <div class="customer">
+                                    <div class="customer-avatar">MS</div>
+                                    <span>Mohamed Said</span>
+                                </div>
+                            </td>
+                            <td>12 Nov 2023</td>
+                            <td>$249.99</td>
+                            <td><span class="status completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td class="order-id">#ORD-7841</td>
+                            <td>
+                                <div class="customer">
+                                    <div class="customer-avatar">SA</div>
+                                    <span>Sarah Ahmed</span>
+                                </div>
+                            </td>
+                            <td>12 Nov 2023</td>
+                            <td>$189.50</td>
+                            <td><span class="status processing">Processing</span></td>
+                        </tr>
+                        <tr>
+                            <td class="order-id">#ORD-7840</td>
+                            <td>
+                                <div class="customer">
+                                    <div class="customer-avatar">AK</div>
+                                    <span>Ahmed Khalid</span>
+                                </div>
+                            </td>
+                            <td>11 Nov 2023</td>
+                            <td>$429.99</td>
+                            <td><span class="status pending">Pending</span></td>
+                        </tr>
+                        <tr>
+                            <td class="order-id">#ORD-7839</td>
+                            <td>
+                                <div class="customer">
+                                    <div class="customer-avatar">NM</div>
+                                    <span>Noura Mohamed</span>
+                                </div>
+                            </td>
+                            <td>10 Nov 2023</td>
+                            <td>$129.99</td>
+                            <td><span class="status completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td class="order-id">#ORD-7838</td>
+                            <td>
+                                <div class="customer">
+                                    <div class="customer-avatar">RA</div>
+                                    <span>Rashad Ali</span>
+                                </div>
+                            </td>
+                            <td>10 Nov 2023</td>
+                            <td>$299.99</td>
+                            <td><span class="status cancelled">Cancelled</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="data-card">
+                <div class="data-header">
+                    <h3>Top Products</h3>
+                    <a href="#" class="view-all">View All</a>
+                </div>
+                <div class="products-list">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Summer Dress">
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Elegant Summer Dress</h4>
+                            <p class="product-category">Women • Dresses</p>
+                        </div>
+                        <div class="product-stats">
+                            <span class="product-price">$149.99</span>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.8</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Men's Blazer">
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Premium Wool Blazer</h4>
+                            <p class="product-category">Men • Suits</p>
+                        </div>
+                        <div class="product-stats">
+                            <span class="product-price">$229.99</span>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.6</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Cotton T-Shirt">
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Organic Cotton T-Shirt</h4>
+                            <p class="product-category">Unisex • Basics</p>
+                        </div>
+                        <div class="product-stats">
+                            <span class="product-price">$34.99</span>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.9</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Leather Watch">
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Minimalist Leather Watch</h4>
+                            <p class="product-category">Accessories</p>
+                        </div>
+                        <div class="product-stats">
+                            <span class="product-price">$189.99</span>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <a href="#" class="action-btn">
+                <div class="action-icon">
+                    <i class="fas fa-plus"></i>
+                </div>
+                <h4>Add Product</h4>
+                <p>Create new product listing</p>
+            </a>
+
+            <a href="#" class="action-btn">
+                <div class="action-icon">
+                    <i class="fa-solid fa-file"></i>
+                </div>
+                <h4>View Reports</h4>
+                <p>Detailed analytics & insights</p>
+            </a>
+
+            <a href="#" class="action-btn">
+                <div class="action-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h4>view Customers</h4>
+                <p>Manage user accounts and permissions</p>
+            </a>
+
+            <a href="#" class="action-btn">
+                <div class="action-icon">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+                <h4>Go to Website</h4>
+                <p>Visit the main website</p>
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <div class="dashboard-footer">
+            <div class="footer-left">
+                <p>© 2023 UrbanStyle. All rights reserved.</p>
+            </div>
+            <div class="footer-right">
+                <p>Last updated: Today, 2:30 PM</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

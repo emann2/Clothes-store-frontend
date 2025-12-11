@@ -1,0 +1,188 @@
+<!-- src/app/features/user/my-account/my-account.component.html -->
+
+<div class="my-account-container">
+  <!-- Header -->
+  <div class="page-header">
+    <button class="btn-back" (click)="goBack()">
+      <i class="fas fa-arrow-right"></i>
+    </button>
+    <div>
+      <h1>My Account</h1>
+      <p>Manage your personal information</p>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  @if (loading() && !user()) {
+    <div class="loading-state">
+      <i class="fas fa-spinner fa-spin"></i>
+      <p>Loading your account...</p>
+    </div>
+  }
+
+  <!-- Error Message -->
+  @if (error()) {
+    <div class="alert alert-error">
+      <i class="fas fa-exclamation-circle"></i>
+      {{ error() }}
+    </div>
+  }
+
+  <!-- Success Message -->
+  @if (success()) {
+    <div class="alert alert-success">
+      <i class="fas fa-check-circle"></i>
+      {{ success() }}
+    </div>
+  }
+
+  <!-- Account Content -->
+  @if (user()) {
+    <div class="account-content">
+      <!-- Profile Card -->
+      <div class="profile-card">
+        <div class="profile-header">
+          <div class="avatar-large">
+            {{ user()!.username.charAt(0).toUpperCase() }}
+          </div>
+          <div class="profile-info">
+            <h2>{{ user()!.username }}</h2>
+            <span class="role-badge">{{ user()!.role }}</span>
+          </div>
+        </div>
+
+        <!-- Edit Toggle Button -->
+        <div class="edit-actions">
+          @if (!isEditMode()) {
+            <button class="btn btn-primary" (click)="toggleEditMode()">
+              <i class="fas fa-edit"></i>
+              Edit Profile
+            </button>
+          } @else {
+            <button class="btn btn-secondary" (click)="toggleEditMode()">
+              <i class="fas fa-times"></i>
+              Cancel
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Account Form -->
+      <div class="account-form-card">
+        <form [formGroup]="accountForm" (ngSubmit)="updateUserData()">
+          <div class="form-grid">
+            <!-- Username -->
+            <div class="form-group">
+              <label for="username">
+                <i class="fas fa-user"></i>
+                Username
+              </label>
+              <input
+                type="text"
+                id="username"
+                formControlName="username"
+                placeholder="Enter your username"
+                [class.invalid]="accountForm.get('username')?.invalid && accountForm.get('username')?.touched"
+              >
+              @if (getErrorMessage('username')) {
+                <span class="error-text">{{ getErrorMessage('username') }}</span>
+              }
+            </div>
+
+            <!-- Email (Read-only) -->
+            <div class="form-group">
+              <label for="email">
+                <i class="fas fa-envelope"></i>
+                Email
+              </label>
+              <input
+                type="email"
+                id="email"
+                formControlName="email"
+                placeholder="Enter your email"
+                class="read-only"
+              >
+              <span class="info-text">
+                <i class="fas fa-info-circle"></i>
+                Email cannot be changed
+              </span>
+            </div>
+
+            <!-- Phone Number -->
+            <div class="form-group">
+              <label for="phoneNumber">
+                <i class="fas fa-phone"></i>
+                Phone Number
+              </label>
+              <input
+                type="tel"
+                id="phoneNumber"
+                formControlName="phoneNumber"
+                placeholder="01XXXXXXXXX"
+                [class.invalid]="accountForm.get('phoneNumber')?.invalid && accountForm.get('phoneNumber')?.touched"
+              >
+              @if (getErrorMessage('phoneNumber')) {
+                <span class="error-text">{{ getErrorMessage('phoneNumber') }}</span>
+              }
+            </div>
+
+            <!-- Address (Full Width) -->
+            <div class="form-group full-width">
+              <label for="address">
+                <i class="fas fa-map-marker-alt"></i>
+                Address
+              </label>
+              <textarea
+                id="address"
+                formControlName="address"
+                placeholder="Enter your full address"
+                rows="4"
+                [class.invalid]="accountForm.get('address')?.invalid && accountForm.get('address')?.touched"
+              ></textarea>
+              @if (getErrorMessage('address')) {
+                <span class="error-text">{{ getErrorMessage('address') }}</span>
+              }
+            </div>
+          </div>
+
+          <!-- Submit Button (only in edit mode) -->
+          @if (isEditMode()) {
+            <div class="form-actions">
+              <button
+                type="submit"
+                class="btn btn-success"
+                [disabled]="loading() || accountForm.invalid"
+              >
+                @if (loading()) {
+                  <i class="fas fa-spinner fa-spin"></i>
+                  Updating...
+                } @else {
+                  <i class="fas fa-check"></i>
+                  Save Changes
+                }
+              </button>
+            </div>
+          }
+        </form>
+      </div>
+
+      <!-- Account Stats -->
+      <div class="account-stats">
+        <div class="stat-box">
+          <i class="fas fa-calendar-alt"></i>
+          <div>
+            <h4>Member Since</h4>
+            <!-- <p>{{ user()!._id | slice:0:8 }}</p> -->
+          </div>
+        </div>
+        <div class="stat-box">
+          <i class="fas fa-shield-alt"></i>
+          <div>
+            <h4>Account Status</h4>
+            <p class="status-active">Active</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>
